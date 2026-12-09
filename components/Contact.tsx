@@ -1,13 +1,26 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, Suspense, useEffect, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { attributionForSubmit } from "@/lib/attribution";
+import { trackLeadForm } from "@/lib/analytics";
 import { EMAIL, PHONE_HREF, PHONE_NUMBER, SERVICE_FORM_OPTIONS } from "@/lib/constants";
+import { HONEYPOT_FIELD } from "@/lib/leads";
+import { resolveServiceOption } from "@/lib/quote-service";
 import { SectionHeading } from "./SectionHeading";
 
-export function Contact() {
+const selectClassName =
+  "w-full rounded-sm border border-zinc-300 bg-white px-4 py-3.5 text-sm text-brand-dark outline-none transition-colors focus:border-brand focus:ring-1 focus:ring-brand/20";
+
+export function Contact({ defaultService }: { defaultService?: string }) {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const startedAt = useRef(0);
+
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -16,6 +29,8 @@ export function Contact() {
 
     const form = event.currentTarget;
     const formData = new FormData(form);
+    const honeypot = String(formData.get(HONEYPOT_FIELD) ?? "");
+    const service = String(formData.get("service") ?? "");
 
     try {
       const response = await fetch("/api/contact", {
@@ -25,19 +40,23 @@ export function Contact() {
           name: formData.get("name"),
           phone: formData.get("phone"),
           email: formData.get("email"),
-          service: formData.get("service"),
+          service,
           details: formData.get("details"),
+          [HONEYPOT_FIELD]: honeypot,
+          formStartedAt: startedAt.current,
+          attribution: attributionForSubmit(),
         }),
       });
 
-      const data = (await response.json().catch(() => null)) as {
-        error?: string;
-      } | null;
+      const data = (await response.json().catch(() => null)) as { error?: string } | null;
 
       if (!response.ok) {
         throw new Error(data?.error || "Unable to send your request. Please try again.");
       }
 
+      if (!honeypot.trim()) {
+        trackLeadForm(service);
+      }
       setSubmitted(true);
     } catch (err) {
       setError(
@@ -63,10 +82,7 @@ export function Contact() {
             <div className="mt-10 space-y-6">
               <ContactItem label="Phone" value={PHONE_NUMBER} href={PHONE_HREF} />
               <ContactItem label="Email" value={EMAIL} href={`mailto:${EMAIL}`} />
-              <ContactItem
-                label="Service Area"
-                value="Phoenix Metro & Surrounding Arizona"
-              />
+              <ContactItem label="Service Area" value="Phoenix Metro & Surrounding Arizona" />
             </div>
 
             <div className="mt-12 border border-brand/15 bg-white p-8">
@@ -99,16 +115,25 @@ export function Contact() {
                     />
                   </svg>
                 </div>
-                <h3 className="font-heading mt-8 text-3xl text-brand-dark">
-                  Quote Request Received
-                </h3>
+                <h3 className="font-heading mt-8 text-3xl text-brand-dark">Quote Request Received</h3>
                 <p className="mt-4 max-w-sm text-sm leading-[1.7] text-zinc-600">
-                  Thank you for contacting Numar Electric. We&apos;ll review your project
-                  details and get back to you shortly.
+                  Thank you for contacting Numar Electric. We&apos;ll review your project details
+                  and get back to you shortly.
                 </p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form onSubmit={handleSubmit} className="relative space-y-5">
+                <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                  <label htmlFor={HONEYPOT_FIELD}>Company website</label>
+                  <input
+                    id={HONEYPOT_FIELD}
+                    name={HONEYPOT_FIELD}
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    defaultValue=""
+                  />
+                </div>
                 <div className="grid gap-5 sm:grid-cols-2">
                   <Field label="Name" name="name" type="text" required placeholder="Your name" />
                   <Field
@@ -133,22 +158,9 @@ export function Contact() {
                   >
                     Service Needed
                   </label>
-                  <select
-                    id="service"
-                    name="service"
-                    required
-                    className="w-full rounded-sm border border-zinc-300 bg-white px-4 py-3.5 text-sm text-brand-dark outline-none transition-colors focus:border-brand focus:ring-1 focus:ring-brand/20"
-                    defaultValue=""
-                  >
-                    <option value="" disabled>
-                      Select a service
-                    </option>
-                    {SERVICE_FORM_OPTIONS.map((option) => (
-                      <option key={option} value={option}>
-                        {option}
-                      </option>
-                    ))}
-                  </select>
+                  <Suspense fallback={<ServiceSelect value={resolveServiceOption(defaultService)} />}>
+                    <QueriedServiceSelect defaultService={defaultService} />
+                  </Suspense>
                 </div>
                 <div>
                   <label
@@ -184,6 +196,61 @@ export function Contact() {
         </div>
       </div>
     </section>
+  );
+}
+
+function QueriedServiceSelect({ defaultService }: { defaultService?: string }) {
+  const searchParams = useSearchParams();
+  const fromQuery = resolveServiceOption(searchParams.get("service"));
+  return (
+    <ServiceSelectStateful initial={fromQuery || resolveServiceOption(defaultService)} key={fromQuery || "default"} />
+  );
+}
+
+function ServiceSelectStateful({ initial }: { initial: string }) {
+  const [service, setService] = useState(initial);
+  return <ServiceSelect value={service} onChange={setService} />;
+}
+
+function ServiceSelect({
+  value,
+  onChange,
+}: {
+  value: string;
+  onChange?: (value: string) => void;
+}) {
+  const options = (
+    <>
+      <option value="" disabled>
+        Select a service
+      </option>
+      {SERVICE_FORM_OPTIONS.map((option) => (
+        <option key={option} value={option}>
+          {option}
+        </option>
+      ))}
+    </>
+  );
+
+  if (!onChange) {
+    return (
+      <select id="service" name="service" required defaultValue={value} className={selectClassName}>
+        {options}
+      </select>
+    );
+  }
+
+  return (
+    <select
+      id="service"
+      name="service"
+      required
+      value={value}
+      onChange={(event) => onChange(event.target.value)}
+      className={selectClassName}
+    >
+      {options}
+    </select>
   );
 }
 

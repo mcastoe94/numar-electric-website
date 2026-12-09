@@ -136,7 +136,7 @@ export const CITY_PAGES: CityPage[] = [
       {
         type: "cta",
         heading: "Request an Electrical Estimate in Scottsdale",
-        body: "Tell us about your Scottsdale project—remodel, panel work, EV charger, lighting, or commercial TI. Call {{PHONE}}, email {{EMAIL}}, or use our [[contact form|/#contact]].",
+        body: "Tell us about your Scottsdale project—remodel, panel work, EV charger, lighting, or commercial TI. Call {{PHONE}}, email {{EMAIL}}, or use our [[contact form|#contact]].",
       },
     ],
     related: [
@@ -269,7 +269,7 @@ export const CITY_PAGES: CityPage[] = [
       {
         type: "cta",
         heading: "Request an Electrical Estimate in Phoenix",
-        body: "Whether you need a panel upgrade, remodel wiring, commercial TI, or a repair diagnosis, contact Numar Electric at {{PHONE}}, {{EMAIL}}, or through our [[contact page|/#contact]].",
+        body: "Whether you need a panel upgrade, remodel wiring, commercial TI, or a repair diagnosis, contact Numar Electric at {{PHONE}}, {{EMAIL}}, or through our [[contact page|#contact]].",
       },
     ],
     related: [
@@ -402,7 +402,7 @@ export const CITY_PAGES: CityPage[] = [
       {
         type: "cta",
         heading: "Request an Electrical Estimate in Tempe",
-        body: "Share your Tempe address and project details with Numar Electric. Call {{PHONE}}, write {{EMAIL}}, or visit [[contact form|/#contact]] to request an estimate.",
+        body: "Share your Tempe address and project details with Numar Electric. Call {{PHONE}}, write {{EMAIL}}, or visit [[contact form|#contact]] to request an estimate.",
       },
     ],
     related: [
@@ -532,14 +532,14 @@ export const CITY_PAGES: CityPage[] = [
           {
             question: "How do I start an estimate for a Mesa remodel’s electrical?",
             answer:
-              "Share remodel plans or a room-by-room list of electrical changes. Photos of the panel help. Email {{EMAIL}} or use our [[contact form|/#contact]].",
+              "Share remodel plans or a room-by-room list of electrical changes. Photos of the panel help. Email {{EMAIL}} or use our [[contact form|#contact]].",
           },
         ],
       },
       {
         type: "cta",
         heading: "Request an Electrical Estimate in Mesa",
-        body: "Ready to talk through a Mesa electrical project? Contact Numar Electric at {{PHONE}} or {{EMAIL}}, or request a callback through [[contact form|/#contact]].",
+        body: "Ready to talk through a Mesa electrical project? Contact Numar Electric at {{PHONE}} or {{EMAIL}}, or request a callback through [[contact form|#contact]].",
       },
     ],
     related: [
@@ -672,7 +672,7 @@ export const CITY_PAGES: CityPage[] = [
       {
         type: "cta",
         heading: "Request an Electrical Estimate in Chandler",
-        body: "Describe your Chandler electrical project—home upgrade, TI, lighting, or EV charging—and we will outline next steps. Call {{PHONE}}, email {{EMAIL}}, or use [[contact|/#contact]].",
+        body: "Describe your Chandler electrical project—home upgrade, TI, lighting, or EV charging—and we will outline next steps. Call {{PHONE}}, email {{EMAIL}}, or use [[contact|#contact]].",
       },
     ],
     related: [
@@ -804,7 +804,7 @@ export const CITY_PAGES: CityPage[] = [
       {
         type: "cta",
         heading: "Request an Electrical Estimate in Gilbert",
-        body: "Planning a Gilbert remodel, outdoor living upgrade, EV charger, or commercial electrical project? Contact Numar Electric at {{PHONE}}, {{EMAIL}}, or [[contact form|/#contact]].",
+        body: "Planning a Gilbert remodel, outdoor living upgrade, EV charger, or commercial electrical project? Contact Numar Electric at {{PHONE}}, {{EMAIL}}, or [[contact form|#contact]].",
       },
     ],
     related: [
@@ -942,7 +942,7 @@ export const CITY_PAGES: CityPage[] = [
       {
         type: "cta",
         heading: "Request an Electrical Estimate in Paradise Valley",
-        body: "For lighting, remodel electrical, service upgrades, or custom-home electrical work in Paradise Valley, contact Numar Electric at {{PHONE}}, {{EMAIL}}, or [[contact form|/#contact]].",
+        body: "For lighting, remodel electrical, service upgrades, or custom-home electrical work in Paradise Valley, contact Numar Electric at {{PHONE}}, {{EMAIL}}, or [[contact form|#contact]].",
       },
     ],
     related: [
@@ -1074,7 +1074,7 @@ export const CITY_PAGES: CityPage[] = [
       {
         type: "cta",
         heading: "Request an Electrical Estimate in Glendale",
-        body: "Contact Numar Electric for Glendale repairs, panel upgrades, remodel wiring, or commercial electrical work. Call {{PHONE}}, email {{EMAIL}}, or use [[contact form|/#contact]].",
+        body: "Contact Numar Electric for Glendale repairs, panel upgrades, remodel wiring, or commercial electrical work. Call {{PHONE}}, email {{EMAIL}}, or use [[contact form|#contact]].",
       },
     ],
     related: [
@@ -1207,7 +1207,7 @@ export const CITY_PAGES: CityPage[] = [
       {
         type: "cta",
         heading: "Request an Electrical Estimate in Cave Creek",
-        body: "Tell Numar Electric about your Cave Creek home, garage, workshop, or outbuilding project. Call {{PHONE}}, email {{EMAIL}}, or reach us through [[contact form|/#contact]].",
+        body: "Tell Numar Electric about your Cave Creek home, garage, workshop, or outbuilding project. Call {{PHONE}}, email {{EMAIL}}, or reach us through [[contact form|#contact]].",
       },
     ],
     related: [
@@ -1332,14 +1332,14 @@ export const CITY_PAGES: CityPage[] = [
           {
             question: "How do I get an estimate for Fountain Hills electrical work?",
             answer:
-              "Call {{PHONE}}, email {{EMAIL}}, or use our [[contact form|/#contact]]. Include your address, a short project description, and panel photos if the work involves capacity or a charger.",
+              "Call {{PHONE}}, email {{EMAIL}}, or use our [[contact form|#contact]]. Include your address, a short project description, and panel photos if the work involves capacity or a charger.",
           },
         ],
       },
       {
         type: "cta",
         heading: "Request an Electrical Estimate in Fountain Hills",
-        body: "Ready to plan lighting, a remodel, a panel upgrade, or EV charging in Fountain Hills? Contact Numar Electric at {{PHONE}} or {{EMAIL}}, or visit [[contact form|/#contact]].",
+        body: "Ready to plan lighting, a remodel, a panel upgrade, or EV charging in Fountain Hills? Contact Numar Electric at {{PHONE}} or {{EMAIL}}, or visit [[contact form|#contact]].",
       },
     ],
     related: [

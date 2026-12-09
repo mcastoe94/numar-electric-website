@@ -1,22 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  BUSINESS_CITY,
-  BUSINESS_COUNTRY,
   BUSINESS_HOURS,
-  BUSINESS_POSTAL_CODE,
-  BUSINESS_REGION,
-  BUSINESS_STREET,
-  COMPANY_NAME,
+  BUSINESS_HOURS_CLOSED,
   EMAIL,
-  LEGAL_NAME,
-  LICENSE_CLASS,
   PHONE_HREF,
   PHONE_NUMBER,
   ROC_NUMBER,
   SITE_URL,
 } from "@/lib/constants";
 import { fillContentTokens, RichContent } from "@/lib/rich-content";
+import { localBusinessSchema, serializeJsonLd } from "@/lib/schema";
 import type { CityPage } from "@/lib/city-pages";
 import type { ServiceSection } from "@/lib/service-pages";
 
@@ -140,12 +134,12 @@ function SectionBlock({
         >
           Call {PHONE_NUMBER}
         </a>
-        <Link
-          href="/#contact"
+        <a
+          href="#contact"
           className="inline-flex items-center justify-center rounded-sm border border-zinc-300 bg-white px-7 py-3.5 text-sm font-medium tracking-wide text-brand-dark transition-colors hover:border-brand hover:text-brand"
         >
           Request a Quote
-        </Link>
+        </a>
       </div>
     </section>
   );
@@ -170,47 +164,7 @@ function buildJsonLd(page: CityPage) {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Electrician",
-        "@id": `${SITE_URL}/#electrician`,
-        name: COMPANY_NAME,
-        legalName: LEGAL_NAME,
-        telephone: PHONE_NUMBER,
-        email: EMAIL,
-        url: SITE_URL,
-        image: `${SITE_URL}/numar-electric-logo-green.png`,
-        logo: `${SITE_URL}/numar-electric-logo-green.png`,
-        openingHours: BUSINESS_HOURS,
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: BUSINESS_STREET,
-          addressLocality: BUSINESS_CITY,
-          addressRegion: BUSINESS_REGION,
-          postalCode: BUSINESS_POSTAL_CODE,
-          addressCountry: BUSINESS_COUNTRY,
-        },
-        areaServed: {
-          "@type": "City",
-          name: page.city,
-          containedInPlace: {
-            "@type": "State",
-            name: "Arizona",
-          },
-        },
-        identifier: `ROC #${ROC_NUMBER}`,
-        additionalProperty: [
-          {
-            "@type": "PropertyValue",
-            name: "ROC License",
-            value: ROC_NUMBER,
-          },
-          {
-            "@type": "PropertyValue",
-            name: "License Classification",
-            value: LICENSE_CLASS,
-          },
-        ],
-      },
+      localBusinessSchema(),
       {
         "@type": "Service",
         name: `Electrical services in ${page.city}, Arizona`,
@@ -263,7 +217,7 @@ export function CityPageView({ page }: { page: CityPage }) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd(page)) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildJsonLd(page)) }}
       />
 
       <section className="border-b border-zinc-200 bg-white">
@@ -371,13 +325,17 @@ export function CityPageView({ page }: { page: CityPage }) {
               >
                 {EMAIL}
               </a>
-              <p className="mt-3 text-sm leading-[1.7] text-zinc-600">{BUSINESS_HOURS}</p>
-              <Link
-                href="/#contact"
+              <p className="mt-3 text-sm leading-[1.7] text-zinc-600">
+                {BUSINESS_HOURS}
+                <br />
+                {BUSINESS_HOURS_CLOSED}
+              </p>
+              <a
+                href="#contact"
                 className="mt-6 inline-flex w-full items-center justify-center rounded-sm bg-brand px-5 py-3 text-sm font-medium tracking-wide text-white transition-all hover:bg-brand-dark"
               >
                 Request a Quote
-              </Link>
+              </a>
             </div>
           </aside>
         </div>

@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { DM_Serif_Display, Geist } from "next/font/google";
+import { Analytics } from "@/components/Analytics";
+import { AttributionCapture } from "@/components/AttributionCapture";
 import { ScrollToTop } from "@/components/ScrollToTop";
+import { HOME_DESCRIPTION, HOME_TITLE, SITE_URL } from "@/lib/constants";
 import "./globals.css";
 
 const geist = Geist({
@@ -16,9 +19,9 @@ const dmSerif = DM_Serif_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Numar Electric | Arizona Electrical Contractor",
-  description:
-    "Reliable residential and commercial electrical services across Arizona. Panel upgrades, EV chargers, lighting, repairs, and new construction wiring.",
+  metadataBase: new URL(SITE_URL),
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
   keywords: [
     "Arizona electrician",
     "electrical contractor",
@@ -44,6 +47,8 @@ export default function RootLayout({
       className={`${geist.variable} ${dmSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white font-sans text-brand-dark">
+        <AttributionCapture />
+        <Analytics />
         <ScrollToTop />
         {children}
       </body>

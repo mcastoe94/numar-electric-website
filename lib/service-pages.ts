@@ -1,3 +1,5 @@
+import { SERVICE_AREAS } from "@/lib/constants";
+
 export type ServiceFaq = { question: string; answer: string };
 export type ServiceListGroup = { title?: string; items: string[] };
 export type ServiceSection =
@@ -322,8 +324,8 @@ export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: "electrical-service-panel-upgrades",
     navLabel: "Service & Panel Upgrades",
-    title: "Service & Panel Upgrades | Scottsdale, Arizona",
-    description: "200 amp service and panel upgrades in Scottsdale, Phoenix, Tucson, Prescott, and all of Arizona. Permits and utility coordination included. [PHONE]",
+    title: "Service & Panel Upgrades | Scottsdale & Phoenix",
+    description: "200 amp service and panel upgrades in Scottsdale, Phoenix, and the Phoenix metro. Permits and utility coordination included. [PHONE]",
     h1: "Service & Panel Upgrades",
     intro: [
       "Your electrical service brings power to the house. Your panel distributes it. An old or undersized service limits what your home can do. It can also create a fire risk.",
@@ -425,7 +427,7 @@ export const SERVICE_PAGES: ServicePage[] = [
         type: "prose",
         heading: "Service and Panel Upgrade Cost in Arizona",
         paragraphs: [
-          "We give a firm written price after we look at the site. The site visit is free in the Phoenix metro area. A trip fee applies in greater Arizona.",
+          "We give a firm written price after we look at the site. The site visit and written estimate are free in the Phoenix metro area.",
         ],
       },
       {
@@ -442,7 +444,7 @@ export const SERVICE_PAGES: ServicePage[] = [
           },
           {
             question: "Do you charge for the estimate?",
-            answer: "No, not in the Phoenix metro area. A trip fee applies in greater Arizona. We apply the fee to your invoice when you hire us.",
+            answer: "No. Site visits and written estimates are free in the Phoenix metro area.",
           },
           {
             question: "Can you add a subpanel instead?",
@@ -455,18 +457,16 @@ export const SERVICE_PAGES: ServicePage[] = [
         ],
       },
       {
-        type: "prose",
+        type: "list",
         heading: "Areas We Serve",
-        paragraphs: [
-          "Numar Electric upgrades services and panels across all of Arizona. That includes Scottsdale, Phoenix, Tucson, Flagstaff, Prescott, Sedona, and Yuma.",
-        ],
+        intro: "We upgrade services and panels in the Phoenix metro area. That includes:",
+        groups: [{ items: [...SERVICE_AREAS] }],
       },
       {
         type: "prose",
         heading: "Free Site Visits in the Phoenix Metro Area",
         paragraphs: [
-          "We give free site visits and free written estimates throughout the Phoenix metro area.",
-          "Outside the metro area we charge a trip fee. The fee covers travel to your site. We tell you the exact fee before we schedule. We apply the fee to your invoice when you award us the job.",
+          "We give free site visits and free written estimates throughout the Phoenix metro area, including Scottsdale, Phoenix, and Tempe.",
         ],
       },
       {
@@ -493,11 +493,11 @@ export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: "ev-charger-installation",
     navLabel: "EV Charger Installation",
-    title: "EV Charger Installation | Scottsdale & All of Arizona",
-    description: "Level 2 EV charger installation in Scottsdale, Phoenix, Tucson, Sedona, and all of Arizona. Tesla, ChargePoint, and all brands. Call [PHONE] today.",
+    title: "EV Charger Installation | Scottsdale & Phoenix",
+    description: "Level 2 EV charger installation in Scottsdale, Phoenix, Tempe, and the Phoenix metro. Tesla, ChargePoint, and all brands. Call [PHONE].",
     h1: "EV Charger Installation",
     intro: [
-      "A Level 2 charger fills your battery overnight. A standard wall outlet does not. Numar Electric installs home and commercial EV charging equipment across all of Arizona.",
+      "A Level 2 charger fills your battery overnight. A standard wall outlet does not. Numar Electric installs home and commercial EV charging equipment across the Phoenix metro area.",
       "We are licensed under ROC #366059.",
     ],
     image: {
@@ -615,18 +615,16 @@ export const SERVICE_PAGES: ServicePage[] = [
         ],
       },
       {
-        type: "prose",
+        type: "list",
         heading: "Areas We Serve",
-        paragraphs: [
-          "We install EV chargers statewide. That includes Scottsdale, Phoenix, Tucson, Flagstaff, Prescott, Sedona, Yuma, and the surrounding communities.",
-        ],
+        intro: "We install EV chargers in the Phoenix metro area. That includes:",
+        groups: [{ items: [...SERVICE_AREAS] }],
       },
       {
         type: "prose",
         heading: "Free Site Visits in the Phoenix Metro Area",
         paragraphs: [
-          "We give free site visits and free written estimates throughout the Phoenix metro area.",
-          "Outside the metro area we charge a trip fee. The fee covers travel to your site. We tell you the exact fee before we schedule. We apply the fee to your invoice when you award us the job.",
+          "We give free site visits and free written estimates for EV charger installs throughout the Phoenix metro area, including Scottsdale, Phoenix, and Tempe.",
         ],
       },
       {
@@ -649,7 +647,7 @@ export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: "electrical-troubleshooting-repairs-service-calls",
     navLabel: "Troubleshooting, Repairs & Service Calls",
-    title: "Troubleshooting, Repairs & Service Calls | Phoenix Metro AZ",
+    title: "Troubleshooting & Repairs | Phoenix Metro AZ",
     description: "Electrical troubleshooting, repairs, and service calls across the Phoenix metro area. Dead outlets, tripping breakers, flickering lights. Call [PHONE].",
     h1: "Troubleshooting, Repairs & Service Calls",
     intro: [
@@ -759,7 +757,7 @@ export const SERVICE_PAGES: ServicePage[] = [
         heading: "Service Call Areas",
         paragraphs: [
           "We take project work across the rest of Arizona. Scheduled service calls stay local so we can respond fast.",
-          "Emergencies are the exception. We take emergency calls in the Phoenix metro area, Tucson, Flagstaff, Prescott, and Sedona. See our emergency service call page.",
+          "Same-day troubleshooting is available during business hours in the Phoenix metro area. We do not offer 24/7 service.",
         ],
       },
       {
@@ -798,7 +796,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       {
         type: "cta",
         heading: "Call for a Repair",
-        body: "Call [PHONE]. Tell us what the system is doing. We take it from there.\n\nDo you have an urgent electrical problem? See our emergency service call page.",
+        body: "Call [PHONE]. Tell us what the system is doing. We schedule same-day troubleshooting during business hours in the Phoenix metro area.",
       },
     ],
     related: [
