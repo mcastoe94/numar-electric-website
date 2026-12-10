@@ -6,6 +6,9 @@ import { buildLeadEmail, createRateLimiter, parseContactPayload, type Lead } fro
 export const runtime = "nodejs";
 
 const limitContactRequests = createRateLimiter(5, 10 * 60 * 1000);
+const WEBHOOK_TIMEOUT_MS = 8000;
+
+type ChannelResult = { configured: false } | { configured: true; ok: boolean };
 
 function clientIp(request: Request): string {
   const forwarded = request.headers.get("x-forwarded-for");
@@ -16,21 +19,21 @@ function clientIp(request: Request): string {
   return request.headers.get("x-real-ip")?.trim().slice(0, 80) || "unknown";
 }
 
-async function postLeadWebhook(lead: Lead): Promise<void> {
+async function deliverWebhook(lead: Lead): Promise<ChannelResult> {
   const webhookUrl = process.env.LEAD_WEBHOOK_URL?.trim();
-  if (!webhookUrl) return;
+  if (!webhookUrl) return { configured: false };
 
   let url: URL;
   try {
     url = new URL(webhookUrl);
   } catch {
-    console.error("LEAD_WEBHOOK_URL is not a valid URL");
-    return;
+    console.error("Lead webhook failed: LEAD_WEBHOOK_URL is not a valid URL");
+    return { configured: true, ok: false };
   }
 
   if (url.protocol !== "https:" && url.protocol !== "http:") {
-    console.error("LEAD_WEBHOOK_URL must use http or https");
-    return;
+    console.error("Lead webhook failed: LEAD_WEBHOOK_URL must use http or https");
+    return { configured: true, ok: false };
   }
 
   const headers: Record<string, string> = {
@@ -50,14 +53,57 @@ async function postLeadWebhook(lead: Lead): Promise<void> {
       }),
       cache: "no-store",
       redirect: "error",
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(WEBHOOK_TIMEOUT_MS),
     });
     if (!response.ok) {
       console.error(`Lead webhook failed with status ${response.status}`);
+      return { configured: true, ok: false };
     }
+    return { configured: true, ok: true };
   } catch (error) {
     console.error("Lead webhook error", error instanceof Error ? error.name : "unknown");
+    return { configured: true, ok: false };
   }
+}
+
+async function deliverEmail(lead: Lead): Promise<ChannelResult> {
+  const smtpUser = process.env.SMTP_USER?.trim();
+  const smtpPass = process.env.SMTP_PASS?.replace(/\s+/g, "");
+  if (!smtpUser || !smtpPass) {
+    console.warn("Quote email skipped: SMTP_USER or SMTP_PASS is not configured.");
+    return { configured: false };
+  }
+
+  const toEmail = process.env.CONTACT_TO_EMAIL || EMAIL;
+  const message = buildLeadEmail(lead);
+  const transporter = nodemailer.createTransport({
+    host: "smtp.gmail.com",
+    port: 465,
+    secure: true,
+    auth: {
+      user: smtpUser,
+      pass: smtpPass,
+    },
+  });
+
+  try {
+    await transporter.sendMail({
+      from: `"${COMPANY_NAME} Website" <${smtpUser}>`,
+      to: toEmail,
+      replyTo: lead.email,
+      subject: message.subject,
+      text: message.text,
+      html: message.html,
+    });
+    return { configured: true, ok: true };
+  } catch (error) {
+    console.error("SMTP error:", error);
+    return { configured: true, ok: false };
+  }
+}
+
+function channelSucceeded(result: ChannelResult): boolean {
+  return result.configured && result.ok;
 }
 
 export async function POST(request: Request) {
@@ -84,42 +130,21 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: parsed.error }, { status: parsed.status });
   }
 
-  const smtpUser = process.env.SMTP_USER;
-  const smtpPass = process.env.SMTP_PASS?.replace(/\s+/g, "");
-  const toEmail = process.env.CONTACT_TO_EMAIL || EMAIL;
+  const webhook = await deliverWebhook(parsed.lead);
+  const email = await deliverEmail(parsed.lead);
 
-  if (!smtpUser || !smtpPass) {
+  if (channelSucceeded(webhook) || channelSucceeded(email)) {
+    return NextResponse.json({ ok: true });
+  }
+
+  if (!webhook.configured && !email.configured) {
+    console.error("Quote lead was not delivered: neither LEAD_WEBHOOK_URL nor SMTP is configured.");
     return NextResponse.json({ error: "Email service is not configured." }, { status: 500 });
   }
 
-  const message = buildLeadEmail(parsed.lead);
-  const transporter = nodemailer.createTransport({
-    host: "smtp.gmail.com",
-    port: 465,
-    secure: true,
-    auth: {
-      user: smtpUser,
-      pass: smtpPass,
-    },
-  });
-
-  try {
-    await transporter.sendMail({
-      from: `"${COMPANY_NAME} Website" <${smtpUser}>`,
-      to: toEmail,
-      replyTo: parsed.lead.email,
-      subject: message.subject,
-      text: message.text,
-      html: message.html,
-    });
-  } catch (error) {
-    console.error("SMTP error:", error);
-    return NextResponse.json(
-      { error: "Unable to send your request right now. Please try again." },
-      { status: 502 },
-    );
-  }
-
-  await postLeadWebhook(parsed.lead);
-  return NextResponse.json({ ok: true });
+  console.error("Quote lead was not delivered: webhook and email both failed.");
+  return NextResponse.json(
+    { error: "Unable to send your request right now. Please try again." },
+    { status: 502 },
+  );
 }
