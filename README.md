@@ -24,20 +24,20 @@ Set these in the host (Vercel project settings). Do not commit them. `NEXT_PUBLI
 
 | Variable | Required | Purpose |
 | --- | --- | --- |
-| `SMTP_USER` | Yes, to deliver email | Gmail address used to send quote requests |
-| `SMTP_PASS` | Yes, to deliver email | Gmail app password. Spaces are stripped |
+| `SMTP_USER` | No | Gmail address used to send quote requests. Skipped, with a server warning, when unset |
+| `SMTP_PASS` | No | Gmail app password. Spaces are stripped |
 | `CONTACT_TO_EMAIL` | No | Inbox that receives leads. Defaults to `info@numarelectric.com` |
 
-The form returns an error to the visitor if SMTP is not configured. Nothing is emailed.
+Email is sent only when both SMTP values are set. The visitor still gets a success response when the CRM webhook accepts the lead.
 
 ### Lead webhook
 
 | Variable | Required | Purpose |
 | --- | --- | --- |
-| `LEAD_WEBHOOK_URL` | No | When set, each accepted lead is also POSTed as JSON. Unset means no request is made |
+| `LEAD_WEBHOOK_URL` | No | When set, each accepted lead is POSTed as JSON before email is attempted. Unset means no request is made |
 | `LEAD_WEBHOOK_SECRET` | No | Sent as the `X-Webhook-Secret` header when set |
 
-The webhook runs after the email is accepted. A webhook failure is logged and does not fail the visitor’s request. Use `https`. The body is:
+The webhook runs first, with an 8 second timeout. Email runs afterward only if SMTP is configured. The visitor sees success when either delivery works. They see an error only when both fail, or when neither webhook nor SMTP is configured. Failures are logged on the server. Use `https`. The body is:
 
 ```json
 {
@@ -84,9 +84,9 @@ On a successful quote submit the site pushes `{ event: "generate_lead", method: 
 
 ## What the owner needs to supply
 
-- `SMTP_USER` and `SMTP_PASS` before the quote form can email anyone
+- `SMTP_USER` and `SMTP_PASS` if quote requests should also arrive by email
 - `CONTACT_TO_EMAIL` if leads should go somewhere other than `info@numarelectric.com`
-- `LEAD_WEBHOOK_URL` (and optional `LEAD_WEBHOOK_SECRET`) if a CRM should receive leads
+- `LEAD_WEBHOOK_URL` (and optional `LEAD_WEBHOOK_SECRET`) so the CRM still receives the lead when email is down or unset. At least one of SMTP or the webhook must be set or the form returns an error
 - Google Ads conversion id and form-conversion label, when that conversion action exists. The placeholder in `lib/analytics.ts` stays empty until then
 - A redeploy after any `NEXT_PUBLIC_*` change, including a GA4 measurement-id override
 
