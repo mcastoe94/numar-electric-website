@@ -3,6 +3,7 @@ import { Logo } from "./Logo";
 import {
   BUSINESS_ADDRESS,
   BUSINESS_HOURS,
+  BUSINESS_HOURS_CLOSED,
   BUSINESS_MAP_EMBED_SRC,
   BUSINESS_MAP_LINK,
   CITY_PAGE_LINKS,
@@ -89,6 +90,7 @@ export function Footer() {
                 </a>
               </li>
               <li>{BUSINESS_HOURS.replace("Monday–Friday, ", "Mon–Fri: ")}</li>
+              <li>{BUSINESS_HOURS_CLOSED}</li>
             </ul>
             <div className="mt-6 aspect-square w-full max-w-[240px] overflow-hidden border border-white/15 bg-brand">
               <iframe
@@ -108,11 +110,14 @@ export function Footer() {
             © {year} Numar Electric. All rights reserved.
           </p>
           <div className="flex gap-8 text-sm text-white/45">
-            <Link href="/#contact" className="transition-colors duration-300 hover:text-white">
+            <a href="#contact" className="transition-colors duration-300 hover:text-white">
               Request a Quote
-            </Link>
+            </a>
             <Link href="/#services" className="transition-colors duration-300 hover:text-white">
               Our Services
+            </Link>
+            <Link href="/blog" className="transition-colors duration-300 hover:text-white">
+              Blog
             </Link>
           </div>
         </div>

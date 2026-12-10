@@ -7,6 +7,7 @@ import {
   SITE_URL,
 } from "@/lib/constants";
 import { fillContentTokens, RichContent } from "@/lib/rich-content";
+import { localBusinessSchema, metroAreaServed, serializeJsonLd } from "@/lib/schema";
 import type { ServicePage, ServiceSection } from "@/lib/service-pages";
 
 function SectionBlock({
@@ -129,12 +130,12 @@ function SectionBlock({
         >
           Call {PHONE_NUMBER}
         </a>
-        <Link
-          href="/#contact"
+        <a
+          href="#contact"
           className="inline-flex items-center justify-center rounded-sm border border-zinc-300 bg-white px-7 py-3.5 text-sm font-medium tracking-wide text-brand-dark transition-colors hover:border-brand hover:text-brand"
         >
           Request a Quote
-        </Link>
+        </a>
       </div>
     </section>
   );
@@ -160,14 +161,9 @@ function buildJsonLd(page: ServicePage) {
       {
         "@type": "Service",
         name: page.navLabel,
-        provider: {
-          "@type": "Electrician",
-          name: "Numar Electric",
-          telephone: PHONE_NUMBER,
-          email: EMAIL,
-          url: SITE_URL,
-        },
-        areaServed: "Arizona",
+        url: `${SITE_URL}/${page.slug}`,
+        provider: localBusinessSchema(),
+        areaServed: metroAreaServed(),
         description: fillContentTokens(page.description),
       },
       ...(faqs.length
@@ -225,7 +221,7 @@ export function ServicePageView({ page }: { page: ServicePage }) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd(page)) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildJsonLd(page)) }}
       />
 
       <section className="flex min-h-[calc(100dvh-var(--site-header-height))] flex-col justify-center border-b border-zinc-200 bg-white">
@@ -328,12 +324,12 @@ export function ServicePageView({ page }: { page: ServicePage }) {
               >
                 {EMAIL}
               </a>
-              <Link
-                href="/#contact"
+              <a
+                href="#contact"
                 className="mt-6 inline-flex w-full items-center justify-center rounded-sm bg-brand px-5 py-3 text-sm font-medium tracking-wide text-white transition-all hover:bg-brand-dark"
               >
                 Request a Quote
-              </Link>
+              </a>
             </div>
           </aside>
         </div>

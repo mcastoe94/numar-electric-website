@@ -5,7 +5,28 @@ export const PHONE_HREF = "tel:+14802018656";
 export const EMAIL = "info@numarelectric.com";
 export const ROC_NUMBER = "366059";
 export const LICENSE_CLASS = "CR-11";
-export const BUSINESS_HOURS = "Monday–Friday, 7:00 AM–5:00 PM";
+/** Visible weekday hours. Weekends are closed. */
+export const BUSINESS_HOURS = "Monday–Friday, 7:00 AM–7:00 PM";
+export const BUSINESS_HOURS_CLOSED = "Closed Saturday and Sunday";
+/**
+ * Schema.org `openingHours` for Mon–Fri 7:00 AM–7:00 PM.
+ * Saturday and Sunday are omitted, which means those days are closed.
+ * Change this together with BUSINESS_HOURS if the schedule changes.
+ */
+export const SCHEMA_OPENING_HOURS = "Mo-Fr 07:00-19:00";
+export const SCHEMA_OPENS = "07:00";
+export const SCHEMA_CLOSES = "19:00";
+export const SCHEMA_OPEN_DAYS = [
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+] as const;
+
+export const HOME_TITLE = "Numar Electric | Licensed Electrician in Scottsdale, AZ";
+export const HOME_DESCRIPTION =
+  "Licensed residential and commercial electrician in Scottsdale and the Phoenix metro. Panel upgrades, EV chargers, lighting, repairs, and new construction wiring.";
 export const WORKMANSHIP_WARRANTY = "1 year";
 export const SITE_URL = "https://www.numarelectric.com";
 export const BUSINESS_CITY = "Scottsdale";
@@ -20,7 +41,7 @@ export const BUSINESS_MAP_LINK =
   "https://www.google.com/maps/search/?api=1&query=8350+E+Raintree+Dr+Ste+245+Scottsdale+AZ+85260";
 
 export const NAV_LINKS = [
-  { label: "Contact", href: "/#contact" },
+  { label: "Contact", href: "#contact" },
   { label: "Why Us", href: "/#why-us" },
   { label: "About", href: "/" },
 ] as const;

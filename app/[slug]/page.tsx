@@ -59,7 +59,7 @@ export default async function DynamicSeoPage({ params }: RouteProps) {
       <main>
         {servicePage ? <ServicePageView page={servicePage} /> : null}
         {cityPage ? <CityPageView page={cityPage} /> : null}
-        <Contact />
+        <Contact defaultService={servicePage?.navLabel} />
       </main>
       <Footer />
     </>

@@ -15,9 +15,9 @@ export function About() {
               About Numar Electric
             </p>
             <h1 className="font-heading max-w-xl text-[2.125rem] leading-[1.18] text-brand-dark sm:text-5xl sm:leading-[1.12] lg:text-[3.15rem] lg:leading-[1.1]">
-              Reliable Work.
+              Licensed Electrician
               <br />
-              Honest Communication.
+              in Scottsdale & Phoenix
             </h1>
             <div className="mt-8 max-w-xl space-y-5 text-[0.9875rem] leading-[1.78] text-zinc-600 text-pretty sm:text-lg sm:leading-[1.75]">
               <p>
@@ -32,8 +32,8 @@ export function About() {
               </p>
               <p>
                 Whether you need a panel upgrade, new construction wiring, lighting
-                design, or emergency troubleshooting, our team brings a professional,
-                safety-first approach to every project.
+                design, or same-day troubleshooting during business hours, our team
+                brings a professional, safety-first approach to every project.
               </p>
             </div>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
